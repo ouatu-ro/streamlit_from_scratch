@@ -1,9 +1,9 @@
 import contextvars
 
-context_state = contextvars.ContextVar("state")
-context_is_initialized = contextvars.ContextVar("is_initialized")
-context_state_updated = contextvars.ContextVar("state_updated")
-context_state_updated = contextvars.ContextVar("state_updated")
+context_state = contextvars.ContextVar("state", default={})
+context_is_initialized = contextvars.ContextVar("is_initialized", default=False)
+context_state_updated = contextvars.ContextVar("state_updated", default={})
+
 
 def get_state_updated():
     return context_state_updated.get()
